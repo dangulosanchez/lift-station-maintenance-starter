@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Lift Station Maintenance Starter",
+    "slug": "lift-station-maintenance-starter",
+    "version": "0.1.0",
+    "scheme": "liftmaintenancestarter",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.pmmaintenance.starter"
+    },
+    "android": {
+      "package": "com.pmmaintenance.starter"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow Lift Station Maintenance Starter to take photos for visit records.",
+          "photosPermission": "Allow Lift Station Maintenance Starter to attach selected photos to visit records.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

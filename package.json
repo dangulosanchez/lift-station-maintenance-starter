@@ -1,0 +1,31 @@
+{
+  "name": "lift-stations-maintenance",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": {
+    "node": "^22.18.0 || ^24.3.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @pm/api",
+    "dev:admin": "npm run dev -w @pm/admin",
+    "dev:mobile": "npm run start -w @pm/mobile",
+    "seed:admin": "npm run seed:admin -w @pm/api",
+    "build:packages": "npm run build -w @pm/contracts && npm run build -w @pm/core && npm run build -w @pm/services",
+    "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:packages && npm test -w @pm/services && npm test -w @pm/api && npm test -w @pm/mobile",
+    "build": "npm run build:packages && npm run build -w @pm/api && npm run build -w @pm/admin && npm run build -w @pm/mobile",
+    "postinstall": "npm run build:packages"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}
